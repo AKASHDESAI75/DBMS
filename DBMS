@@ -1,0 +1,30 @@
+CREATE TABLE MenuItems (
+    item_id INT PRIMARY KEY,
+    item_name VARCHAR(50) UNIQUE,
+    price INT NOT NULL,
+    category VARCHAR(30)
+);
+
+
+INSERT INTO MenuItems (item_id, item_name, price, category)
+VALUES 
+(1, 'Margrita Pizza', 250, 'Pizza'),
+(2, 'Veg Burger', 150, 'Burger'),
+(3, 'Chezz Pasta', 200, 'Pasta');
+
+
+UPDATE MenuItems
+SET price = 300
+WHERE item_id = 1;  
+
+
+DELETE FROM MenuItems
+WHERE item_id = 2;  
+
+
+SELECT AVG(price) AS average_price
+FROM MenuItems;
+
+
+SELECT SUM(price) AS total_price
+FROM MenuItems;
